@@ -1,4 +1,5 @@
 import type { CatalogProduct, EditorialStatus } from "./types";
+import { landingPageFor } from "./landingPages";
 import { matchesPathPrefix, NEVER_CACHED } from "./noCache";
 
 /**
@@ -28,6 +29,8 @@ export type Indexable = Pick<CatalogProduct, "slug"> & {
 
 export function isIndexable(product: Indexable | null | undefined): boolean {
   if (!product) return false;
+  // A product whose page is a landing page on the main site redirects there.
+  if (landingPageFor(product.slug, "de") || landingPageFor(product.slug, "en")) return false;
   return product.editorialStatus === "published";
 }
 

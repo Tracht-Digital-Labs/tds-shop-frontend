@@ -1,6 +1,7 @@
 ---
 import ProductPage from "../../components/ProductPage.astro";
 import { getProduct } from "../../lib/content-api";
+import { landingPageFor } from "../../lib/landingPages";
 
 export const prerender = false;
 
@@ -10,6 +11,10 @@ export const prerender = false;
 // cache then stores. See ProductPage.astro's note.
 const slug = String(Astro.params.slug ?? "").trim();
 if (!/^[a-z0-9-]{2,120}$/.test(slug)) return Astro.rewrite("/404");
+
+// A service with its own landing page on the main site has no page here.
+const landing = landingPageFor(slug, "de");
+if (landing) return Astro.redirect(landing, 301);
 
 const product = await getProduct(slug, "de");
 if (!product) return Astro.rewrite("/404");
