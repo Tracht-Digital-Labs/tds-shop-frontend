@@ -14,6 +14,7 @@ import { propertyContact, propertyNav } from "@tracht-digital-labs/tds-shared/na
 import { translations } from "@tracht-digital-labs/tds-shared/i18n";
 import { listAllProducts, listCategories } from "../lib/content-api";
 import { categoryName, categoryPath, homePath, productPath, tx, type Lang } from "../lib/i18n";
+import { landingPageFor } from "../lib/landingPages";
 import PriceMode from "./PriceMode.astro";
 
 interface Props {
@@ -89,7 +90,7 @@ const c = de
       <ul class="discover-list">
         {products.map((p) => (
           <li data-search={`${p.title} ${p.teaser} ${nameOf(p.category)}`.toLowerCase()}>
-            <a href={productPath(p.slug, lang)} class="discover-hit">
+            <a href={landingPageFor(p.slug, lang) ?? productPath(p.slug, lang)} class="discover-hit">
               <span class="discover-hit__meta">{nameOf(p.category)}</span>
               <strong>{p.title}</strong>
               <small>{p.teaser}</small>
@@ -120,7 +121,7 @@ const c = de
           <ul class="discover-list">
             {products.map((p) => (
               <li>
-                <a href={productPath(p.slug, lang)} class="discover-hit">
+                <a href={landingPageFor(p.slug, lang) ?? productPath(p.slug, lang)} class="discover-hit">
                   <span class="discover-hit__meta">{nameOf(p.category)}</span>
                   <strong>{p.title}</strong>
                 </a>

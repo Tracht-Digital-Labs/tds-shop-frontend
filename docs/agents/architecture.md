@@ -30,6 +30,14 @@ every listing page, so `Layout.astro` renders hreflang only from a resolved `alt
   Markup uses `de` / `en`; the sitemap's `xhtml:link` uses `de-DE` / `en-GB`. All four public
   properties agree, so one shared audit checks them.
 
+## Services with a landing page (2026-12-02)
+
+Ten own services have their own landing page on tracht-digital.de; for them that page is the only page
+(`src/lib/landingPages.ts`, code-owned, keyed by the slug per language). Cards (`ProductGrid`) and the search
+(`AppChrome`) link there, `/produkt/<slug>` and `/en/product/<slug>` answer 301 before any fetch, and
+`isIndexable()` keeps them out of the sitemap and llms.txt. The landing page's home tiles carry the same
+mapping in its `lib/serviceProducts.ts`: change both together.
+
 ## Sitemap
 
 The shop extension sends `product` cache events with the actual slug and language, plus

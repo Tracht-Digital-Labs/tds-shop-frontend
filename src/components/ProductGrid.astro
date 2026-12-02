@@ -6,6 +6,7 @@ import type { Lang } from "../lib/i18n";
 import { tx } from "../lib/i18n";
 import { siteLinks } from "../lib/seo";
 import { withAttribution } from "../lib/offers";
+import { withLandingPage } from "../lib/landingPages";
 import { productImageAttributes } from '../lib/productImages';
 import { quoteHref } from "../lib/quote";
 import { displayPrice } from "@tracht-digital-labs/tds-shared/schemas";
@@ -26,7 +27,7 @@ interface Props {
 const { products, lang, placement = null, filterable = false } = Astro.props;
 const t = tx(lang);
 
-const attributed = products.map((product) => withAttribution(product, lang, placement));
+const attributed = products.map((product) => withLandingPage(withAttribution(product, lang, placement), lang));
 
 /** Own service, partner offer, or both (a product can carry either kind). */
 const kindOf = (product: CatalogProduct): string => {
