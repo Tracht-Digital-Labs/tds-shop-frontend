@@ -22,6 +22,7 @@ import { withAttribution } from "../lib/offers";
 import { canonical, site } from "../lib/seo";
 import type { ProductPage as ProductPageData } from "../lib/types";
 import { quoteHref } from "../lib/quote";
+import { sectionize } from "../lib/productSections";
 import { productImageAttributes, productImage, productImageSrcset, productImageSchema } from '../lib/productImages';
 
 /**
@@ -88,6 +89,15 @@ const hasAffiliate = offers.some((offer) => offer.kind === "affiliate");
 const sellsDirectly = offers.some((offer) => offer.kind === "own");
 
 /**
+ * An own service with no partner offer beside it: one price, one action, a
+ * short buy box. Only then does the box stay in view while the description
+ * scrolls (an affiliate aside can outgrow the window), the "Kurz gesagt"
+ * answer opens the description instead of repeating the teaser in the head,
+ * and the description is laid out by its four known parts.
+ */
+const ownService = sellsDirectly && !hasAffiliate;
+
+/**
  * The answer fields (tds-ext-shop ≥ 0.6). Each is optional and renders
  * nothing when absent, so an older API build gives the page it always had.
  *
@@ -111,7 +121,8 @@ const titleSubject = product.metaTitle?.trim() || product.title;
  * a raw JSON blob would be worse than showing nothing, so an unrendered format
  * yields no section at all rather than a broken one.
  */
-const body = product.body && product.bodyFormat === "markdown" ? renderMarkdown(product.body) : "";
+const rendered = product.body && product.bodyFormat === "markdown" ? renderMarkdown(product.body) : "";
+const body = ownService ? sectionize(rendered) : rendered;
 
 /**
  * The locale counterpart, confirmed with a second read rather than derived —
@@ -198,7 +209,10 @@ const revised = product.updatedAt
       assessment — someone who already knows the product should not have to
       scroll through our opinion to reach the price. Grid areas carry that
       reordering; the source order stays head → offers → assessment. */}
-  <div class={artwork ? "shop-product shop-product--media" : "shop-product"} data-category={product.category}>
+  <div
+    class:list={["shop-product", { "shop-product--media": artwork, "shop-product--own": ownService }]}
+    data-category={product.category}
+  >
     <div class="shop-product__head">
       {/* The category in its colour, the square swatch every other category
           name in the shop carries. Text, not a link: the breadcrumb directly
@@ -226,7 +240,7 @@ const revised = product.updatedAt
       {/* "Kurz gesagt": the complete answer in two or three sentences, before
           the details. A plain paragraph with its label inline, so a crawler
           that lifts the paragraph lifts a sentence that makes sense alone. */}
-      {summary ? (
+      {summary && !ownService ? (
         <p class="shop-answer shop-answer--product">
           <strong>{t.inShort}</strong> {summary}
         </p>
@@ -272,6 +286,15 @@ const revised = product.updatedAt
           </dl>
         </section>
       ) : null}
+
+      {/* What every own service shares, under its button: the same two facts
+          the front page states beside its headline, from the same copy. */}
+      {ownService && (
+        <ul class="shop-assurance">
+          <li>{t.glance.fixedPrice}</li>
+          <li>{t.glance.oneContact}</li>
+        </ul>
+      )}
     </aside>
 
     {
@@ -290,6 +313,13 @@ const revised = product.updatedAt
           <h2 class="shop-section-title" id="assessment-heading">
             {sellsDirectly ? t.serviceDetails : t.ourAssessment}
           </h2>
+          {/* An own service's answer opens its description: the sentence an
+              answer engine quotes, still in the first screen on a desktop. */}
+          {summary && ownService ? (
+            <p class="shop-answer shop-answer--product">
+              <strong>{t.inShort}</strong> {summary}
+            </p>
+          ) : null}
           <div class="shop-doc" set:html={body} />
         </section>
       ) : null

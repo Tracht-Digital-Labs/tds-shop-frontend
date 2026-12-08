@@ -131,13 +131,12 @@ export const TX = {
       tools: "Werkzeuge ausprobieren",
     },
     /** Beside the front page's headline: three plain facts, no prices — a price
-     *  lives on the product and nowhere else. */
+     *  lives on the product and nowhere else. The product page's buy box
+     *  repeats the first and the last under an own service's button. */
     glance: {
-      points: [
-        "Fester Preis, bevor die Arbeit beginnt.",
-        "Für Selbstständige und kleine Betriebe.",
-        "Ein Ansprechpartner von der Anfrage bis zur Übergabe.",
-      ],
+      fixedPrice: "Fester Preis, bevor die Arbeit beginnt.",
+      audience: "Für Selbstständige und kleine Betriebe.",
+      oneContact: "Ein Ansprechpartner von der Anfrage bis zur Übergabe.",
     },
     // The front page while the catalogue is empty: what is coming, a way to ask
     // now, and where to read meanwhile. No free consultation, no customer names.
@@ -272,11 +271,9 @@ export const TX = {
       tools: "Try the tools",
     },
     glance: {
-      points: [
-        "A fixed price before any work starts.",
-        "For freelancers and small businesses.",
-        "One contact from first request to handover.",
-      ],
+      fixedPrice: "A fixed price before any work starts.",
+      audience: "For freelancers and small businesses.",
+      oneContact: "One contact from first request to handover.",
     },
     soon: {
       areasTitle: "What is coming",
