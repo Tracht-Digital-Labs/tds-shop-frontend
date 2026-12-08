@@ -17,7 +17,8 @@
     "postbuild": "node node_modules/@tracht-digital-labs/tds-shared/scripts/pack-release.mjs",
     "start": "node app.cjs",
     "audit:a11y": "node scripts/a11y-audit.mjs",
-    "audit:mobile": "node scripts/mobile-audit.mjs"
+    "audit:mobile": "node scripts/mobile-audit.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
