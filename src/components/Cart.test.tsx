@@ -67,3 +67,49 @@ describe("Cart when empty", () => {
     );
   });
 });
+
+describe("Cart for keyboard and screen-reader users", () => {
+  function twoLines() {
+    const body = quote(1);
+    body.lines.push({ ...body.lines[0]!, slug: "switch", title: "Switch" });
+    return body;
+  }
+
+  it("names each remove button after its product", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(twoLines()), { status: 200 })));
+    window.localStorage.setItem(CART_KEY, JSON.stringify([{ slug: "router", quantity: 1 }, { slug: "switch", quantity: 1 }]));
+    render(<Cart lang="de" checkoutHref="/kasse" />);
+    expect(await screen.findByRole("button", { name: "Entfernen: Router" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Entfernen: Switch" })).toBeTruthy();
+  });
+
+  it("moves focus to the next row after a removal, and to the empty basket after the last", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(twoLines()), { status: 200 })));
+    window.localStorage.setItem(CART_KEY, JSON.stringify([{ slug: "router", quantity: 1 }, { slug: "switch", quantity: 1 }]));
+    render(<Cart lang="de" checkoutHref="/kasse" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Entfernen: Router" }));
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    });
+    expect(document.activeElement?.textContent).toContain("Switch");
+
+    fireEvent.click(document.activeElement as HTMLElement);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    });
+    expect(document.activeElement?.classList.contains("shop-empty__title")).toBe(true);
+    expect(screen.getByRole("status").textContent).toContain("entfernt");
+  });
+
+  it("ends the announcement of a change with the new total", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(quote(1)), { status: 200 })));
+    window.localStorage.setItem(CART_KEY, JSON.stringify([{ slug: "router", quantity: 1 }]));
+    render(<Cart lang="de" checkoutHref="/kasse" />);
+    await screen.findByText("Router");
+    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "2" } });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    });
+    expect(screen.getByRole("status").textContent).toMatch(/^Router: Menge 2\. Gesamt: 11,90\s€\.$/);
+  });
+});

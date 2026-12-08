@@ -42,6 +42,11 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
   // Debounced: each quantity keystroke re-quotes.
   const { quote, error, settled } = useQuote(lines, lang, 250);
   const [announcement, setAnnouncement] = useState("");
+  /** What just changed, waiting for the re-quote so the sentence can end with the new total. */
+  const [pending, setPending] = useState<string | null>(null);
+  /** Index of the removed row: focus goes to the row that takes its place. */
+  const focusAfterRemove = useRef<number | null>(null);
+  const root = useRef<HTMLDivElement | null>(null);
   /** The row currently animating out. Removed from storage once it has. */
   const [leaving, setLeaving] = useState<string | null>(null);
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -62,9 +67,10 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
    * `--tds-dur-fast`; a reader with reduced motion simply sees it go, because
    * base.css has already clamped the transition to nothing.
    */
-  const removeWithExit = useCallback((slug: string, title: string) => {
+  const removeWithExit = useCallback((slug: string, title: string, index: number) => {
     setLeaving(slug);
-    setAnnouncement(t.removed(title));
+    setPending(t.removed(title));
+    focusAfterRemove.current = index;
     if (leaveTimer.current) clearTimeout(leaveTimer.current);
     leaveTimer.current = setTimeout(() => {
       removeFromCart(slug);
@@ -77,13 +83,47 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
     return onCartChange(setLines);
   }, []);
 
+  /*
+   * The removed row took the focused button with it, and focus would fall to
+   * <body> (WCAG 2.4.3). It moves to the remove button of the row now in that
+   * place, else the last row, else the empty basket's heading.
+   */
+  useEffect(() => {
+    const index = focusAfterRemove.current;
+    if (index === null || lines === null) return;
+    focusAfterRemove.current = null;
+    const buttons = root.current?.querySelectorAll<HTMLElement>(".cart__remove") ?? [];
+    const target = buttons[Math.min(index, buttons.length - 1)] ?? root.current?.querySelector<HTMLElement>(".shop-empty__title");
+    target?.focus();
+  }, [lines]);
+
+  /* A change is announced once its re-quote has arrived, with the new total. */
+  useEffect(() => {
+    if (pending === null || !quote) return;
+    setAnnouncement(`${pending}. ${t.total}: ${formatPrice(quote.grossCents, quote.currency, lang)}.`);
+    setPending(null);
+  }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* No total to wait for: the basket is empty now, or the quote failed. */
+  useEffect(() => {
+    if (pending === null || !(lines?.length === 0 || error)) return;
+    setAnnouncement(pending);
+    setPending(null);
+  }, [pending, lines, error]);
+
+  const status = (
+    <p className="sr-only" role="status">
+      {announcement}
+    </p>
+  );
+
   // Nothing until the basket has been read — whether a line exists changes the page, so it waits for the read.
   if (lines === null) return null;
 
   if (lines.length === 0) {
     return (
-      <div className="cart cart--empty shop-empty">
-        <p className="shop-empty__title">{t.empty}</p>
+      <div className="cart cart--empty shop-empty" ref={root}>
+        <p className="shop-empty__title" tabIndex={-1}>{t.empty}</p>
         <p className="shop-empty__body">{t.emptyBody}</p>
         <p className="shop-empty__actions">
           <a className="btn btn-primary" href={homePath(lang)}>
@@ -95,6 +135,7 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
             </a>
           ) : null}
         </p>
+        {status}
       </div>
     );
   }
@@ -103,9 +144,9 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
   const titleFor = (slug: string) => quote?.lines.find((l) => l.slug === slug)?.title ?? slug;
 
   return (
-    <div className="cart">
+    <div className="cart" ref={root}>
       <ul className="cart__lines">
-        {lines.map((line) => {
+        {lines.map((line, index) => {
           const priced = quote?.lines.find((l) => l.slug === line.slug);
           return (
             <li className="cart__line" key={line.slug} data-leaving={leaving === line.slug ? "true" : undefined}>
@@ -117,7 +158,7 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
                   value={line.quantity}
                   onCommit={(n) => {
                     setQuantity(line.slug, n);
-                    setAnnouncement(t.updated(titleFor(line.slug), n));
+                    setPending(t.updated(titleFor(line.slug), n));
                   }}
                 />
               </label>
@@ -129,9 +170,10 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
               <button
                 type="button"
                 className="btn btn-ghost cart__remove"
-                onClick={() => removeWithExit(line.slug, titleFor(line.slug))}
+                onClick={() => removeWithExit(line.slug, titleFor(line.slug), index)}
               >
                 {t.remove}
+                <span className="sr-only">{`: ${titleFor(line.slug)}`}</span>
               </button>
             </li>
           );
@@ -197,9 +239,7 @@ export default function Cart({ lang, checkoutHref, contactHref, contactLabel }: 
         </a>
       </div>
 
-      <p className="sr-only" role="status">
-        {announcement}
-      </p>
+      {status}
     </div>
   );
 }
