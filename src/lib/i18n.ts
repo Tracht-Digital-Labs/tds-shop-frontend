@@ -85,8 +85,12 @@ export const TX = {
     },
     theme: { toDark: "Zum dunklen Farbschema wechseln", toLight: "Zum hellen Farbschema wechseln" },
     catalogue: "Produkte",
+    /** The front page's <title> subject (2026-12-08): "Produkte | Shop" named
+     *  neither the business nor who the shop is for. The brand word "Tracht"
+     *  leads, "KMU" names the reader; `pageTitle` adds "| Shop". */
+    catalogueTitle: "Tracht Digital: Leistungen zum Festpreis für KMU",
     faqHeading: "Häufige Fragen",
-    /** The catalogue's H1. The <title> stays "Produkte" — short, and the brand follows it. */
+    /** The catalogue's H1. */
     catalogueHeadline: "Digitale Lösungen mit klarem Ab-Preis",
     /** The front page's hero (2026-10-19): the H1 in two parts, so the promise
      *  can carry the accent; together they read as `catalogueHeadline`. */
@@ -232,6 +236,7 @@ export const TX = {
     },
     theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
     catalogue: "Products",
+    catalogueTitle: "Tracht Digital: fixed-price services for SMEs",
     faqHeading: "Common questions",
     catalogueHeadline: "Digital solutions with a clear starting price",
     hero: {
