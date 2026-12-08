@@ -234,7 +234,7 @@ const jsonLd = asGraph([
       ) : null}
       {category === null ? (
         <ul class="shop-hero__trust">
-          {t.glance.points.map((point) => <li>{point}</li>)}
+          {[t.glance.fixedPrice, t.glance.audience, t.glance.oneContact].map((point) => <li>{point}</li>)}
         </ul>
       ) : null}
 

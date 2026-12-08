@@ -58,7 +58,14 @@ rows, because a separator between two small targets makes both worse.
   shelf; with equal spacing the next banner read as the footer of the shelf above.
 - Product page buy box: for a single offer the price is the column's largest figure and the action
   spans the box (`.tds-product-offer:only-of-type`); several affiliate offers keep the shared size.
-  The column is deliberately not sticky: an affiliate aside can be taller than the window.
+  The column is not sticky for affiliate products: their aside can be taller than the window.
+- Own service page (`.shop-product--own`, 2026-12-08: one own offer, no partner offer): price,
+  facts and two promises (`glance.fixedPrice`, `glance.oneContact`) are one buy box with one band and
+  offset, sticky from `lg` when the window is at least 44rem tall. "Kurz gesagt" opens the description
+  instead of repeating the teaser in the head. `lib/productSections.ts` wraps the body at its `<h2>`s
+  into `section.shop-part[data-part]`: included = tinted panel with drawn checks in two columns,
+  steps = numbered squares joined by a line, excluded = muted with a dash, notes and unknown headings
+  = prose.
 - Product page with its own picture (`.shop-product--media`, 2026-11-25, after Shopify Dawn,
   Gumroad, Envato): from `lg` picture left, head and buy box right, the description under the
   picture (areas `media head / media offers / body offers`). Phone: head, picture, offers, body.

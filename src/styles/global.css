@@ -2451,3 +2451,132 @@ button.chip[data-filter-group="category"]:not([data-value="all"])::before {
 .shop-shelf[data-category] .shop-editorial--shelf {
   border-bottom: 4px solid var(--shop-cat, transparent);
 }
+
+/* ---- Own service product page (2026-12-08) ----
+   For a service TDS sells itself (`.shop-product--own`: one own offer, no
+   partner offer) the right column is ONE buy box: price and action, the facts
+   and the two promises share the category fill, one band and one hard offset.
+   Before, the offer card and the facts were two boxes with a gap, and both
+   ended after the first screen while the description ran on beside nothing.
+
+   The box stays in view while the description scrolls. Only here: an affiliate
+   aside can outgrow the window (see "The buy box" above), this one is about
+   30rem tall, and the min-height query keeps short windows unsticky. */
+.shop-product--own .shop-product__offers {
+  --shop-cat-fill: color-mix(in srgb, var(--shop-cat, transparent) var(--shop-cat-strength), var(--shop-surface-card));
+  --color-muted: color-mix(in srgb, var(--color-ink) 72%, var(--shop-cat-fill));
+  padding: 1.25rem;
+  background-color: var(--shop-cat-fill);
+  border-top: 4px solid var(--shop-cat, var(--color-accent));
+  box-shadow: var(--tds-shadow-hard);
+}
+.shop-product--own .shop-product__offers .tds-product-card {
+  padding: 0;
+  background: transparent;
+  border-top: 0;
+  box-shadow: none;
+}
+.shop-product--own .shop-product__offers .shop-facts {
+  margin-top: 1.25rem;
+  padding: 1rem 0 0;
+  background: transparent;
+  border-top: 1px solid var(--color-line);
+  box-shadow: none;
+}
+.shop-assurance {
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.shop-assurance li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+.shop-assurance li + li {
+  margin-top: 0.5rem;
+}
+/* A drawn check, in the category colour: the promises are kept, not listed. */
+.shop-assurance li::before,
+.shop-product--own .shop-doc .shop-part[data-part="included"] ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.125rem;
+  top: 0.2em;
+  width: 0.375rem;
+  height: 0.75rem;
+  background: none;
+  border: solid var(--shop-cat, var(--color-accent));
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+}
+
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .shop-product--own .shop-product__offers {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+/* "Kurz gesagt" opens the description of an own service, on its measure. */
+.shop-product__body .shop-answer--product {
+  max-width: 44rem;
+  margin: 0 0 1.75rem;
+}
+
+/* The four parts of the description (`lib/productSections.ts`). */
+.shop-product--own .shop-part {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+.shop-product--own .shop-part > h2 {
+  margin-top: 0;
+}
+
+/* What is included: a tinted panel with checked items, two columns where the
+   measure allows, so ten short items do not read as a long scroll. */
+.shop-product--own .shop-part[data-part="included"] {
+  padding: 1.25rem 1.25rem 0.5rem;
+  background: color-mix(in srgb, var(--shop-cat, var(--color-accent)) 7%, var(--shop-surface-card));
+  border-inline-start: 4px solid var(--shop-cat, var(--color-accent));
+}
+.shop-product--own .shop-part[data-part="included"] ul > li {
+  padding-inline-start: 1.5rem;
+  break-inside: avoid;
+}
+@media (min-width: 48rem) {
+  .shop-product--own .shop-part[data-part="included"] ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+/* The steps: the numbered squares joined by a line, read as one sequence. */
+.shop-product--own .shop-part[data-part="steps"] ol > li {
+  margin-bottom: 0;
+  padding-bottom: 1rem;
+}
+.shop-product--own .shop-part[data-part="steps"] ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(0.875rem - 1px);
+  top: 1.75rem;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--shop-cat, var(--color-accent)) 45%, var(--shop-surface-card));
+}
+
+/* Not included: quieter, a dash instead of the swatch. It is a boundary, not
+   a feature, and must not compete with the panel above. */
+.shop-product--own .shop-part[data-part="excluded"] li {
+  color: var(--color-muted);
+}
+.shop-product--own .shop-doc .shop-part[data-part="excluded"] ul > li::before {
+  top: 0.75em;
+  width: 0.625rem;
+  height: 2px;
+  background: var(--color-muted);
+}
