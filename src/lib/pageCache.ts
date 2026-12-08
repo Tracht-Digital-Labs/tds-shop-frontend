@@ -14,6 +14,9 @@ export const siteCache = pageCache({
   ...resolveCacheDirs({ logger: (m) => console.warn(`[tds-shop] ${m}`) }),
   events: cacheEvents,
   alwaysPaths,
+  // The public URL a rebuild fetches from; behind Passenger the control
+  // request's own origin is http://localhost, where nothing listens.
+  origin: import.meta.env.SITE,
   tokenProvider: () => connection.cacheToken(),
   // Without this a rebuild re-renders whatever the process read at boot and
   // reports success.
