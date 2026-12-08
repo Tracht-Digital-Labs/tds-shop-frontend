@@ -97,3 +97,11 @@ build emits no routes, and it would ship a sitemap with only the pages its own f
 - Node 22 in CI with npm forced to 11; npm 10's arborist crashes resolving Astro 7.
 - `npm install --no-package-lock`: a Windows-generated lockfile doesn't resolve on Linux.
 - `.htaccess` compresses responses; fonts are preloaded.
+
+
+## IndexNow
+
+`npm run indexnow` tells Bing and the other IndexNow engines which URLs changed; Bing also feeds Copilot and ChatGPT
+search. It walks the live `sitemap-index.xml` into every child sitemap. Key: the one `public/<32 hex>.txt` that contains
+its own name (public by design; a test holds that there is exactly one). Manual on purpose, never in build or release:
+run it after a deploy, `-- --dry-run` first.
