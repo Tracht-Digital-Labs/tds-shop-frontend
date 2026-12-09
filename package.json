@@ -16,7 +16,7 @@
     "test:run": "vitest run",
     "postbuild": "node node_modules/@tracht-digital-labs/tds-shared/scripts/pack-release.mjs",
     "start": "node app.cjs",
-    "audit:a11y": "node scripts/a11y-audit.mjs",
+    "audit:a11y": "tds-a11y-audit",
     "audit:mobile": "node scripts/mobile-audit.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },

@@ -99,7 +99,7 @@ jobs:
             echo "::error title=Dev server never came up::the accessibility audit had nothing to audit"
             exit 1
           }
-          npm run audit:a11y -- http://localhost:4361 / /en/ /rechtliches/impressum
+          npm run audit:a11y -- http://localhost:4361 / /en/ /warenkorb /rechtliches/impressum /rechtliches/barrierefreiheit --widths 1280,390
 
       - name: Configure demo mode
         if: ${{ inputs.publish_branch != '' }}

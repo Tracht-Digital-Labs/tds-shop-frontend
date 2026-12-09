@@ -27,9 +27,10 @@ renderer: product images are partner assets that the Amazon PA-API forbids rehos
 Local limit: demo fixtures mark every product `editorialStatus: "none"`, so without a reachable API
 the sitemap holds only the two front pages. Run the audit against the deployed site after a release.
 
-## Accessibility: `MSYS_NO_PATHCONV=1 npm run audit:a11y -- <url> / /en/ /rechtliches/impressum`
+## Accessibility: `MSYS_NO_PATHCONV=1 npm run audit:a11y -- <url> / /en/ /warenkorb --widths 1280,390`
 
-axe-core in a real Chrome at **WCAG 2.2 AA**, the level `/rechtliches/barrierefreiheit` claims. CI
+axe-core in a real Chrome at **WCAG 2.2 AA**, the level `/rechtliches/barrierefreiheit` claims, through
+tds-shared's `tds-a11y-audit`: every path in light and dark, at each width, with reduced motion. CI
 runs it after the tests against the **dev** server with a dead API and demo content; CI must never
 read production content to decide whether a PR is mergeable.
 
