@@ -47,6 +47,7 @@ export const site = {
   logo: { url: "https://tracht-digital.de/images/logo.webp", width: 713, height: 483 },
   socials: [
     "https://www.linkedin.com/in/julian-tracht/",
+    "https://www.xing.com/profile/Julian_Tracht073797",
     "https://github.com/Tracht-Digital-Labs",
   ],
   description: {
