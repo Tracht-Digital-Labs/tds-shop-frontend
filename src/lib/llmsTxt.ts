@@ -92,7 +92,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out("> Kuratierte Technik für die Digitalisierung im Betrieb: Hardware, Netzwerk");
   out("> und Software, jeweils mit einer eigenen Einschätzung statt des");
   out(`> Herstellertexts. Betrieben von ${site.legalName} (Tracht Digital Solutions),`);
-  out("> Schwarzenbek bei Hamburg.");
+  out("> Schwarzenbek.");
   out();
 
   out("## Über");
