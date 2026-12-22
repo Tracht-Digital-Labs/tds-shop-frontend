@@ -250,7 +250,7 @@ const jsonLd = asGraph([
         categories.length > 0 && !hero ? (
           <nav class="shop-catnav" aria-label={t.categories}>
             <a
-              class="shop-chip"
+              class="shop-chip tds-hover-hold"
               href={homePath(lang)}
               aria-current={category === null ? "page" : undefined}
               data-filter-category={category === null ? "all" : undefined}
@@ -259,7 +259,7 @@ const jsonLd = asGraph([
             </a>
             {categories.map(({ category: name, label, total: count }) => (
               <a
-                class="shop-chip"
+                class="shop-chip tds-hover-hold"
                 href={categoryPath(name, lang)}
                 aria-current={name === category ? "page" : undefined}
                 data-filter-category={category === null ? name : undefined}
@@ -291,7 +291,7 @@ const jsonLd = asGraph([
         <ul class="shop-hero__grid">
           {heroTiles.map((tile) => (
             <li>
-              <a class="shop-hero__cat" href={categoryPath(tile.category, lang)} data-filter-category={tile.category} data-category={tile.category}>
+              <a class="shop-hero__cat tds-hover-hold" href={categoryPath(tile.category, lang)} data-filter-category={tile.category} data-category={tile.category}>
                 <img class="shop-hero__img" src={editorialSrc(tile.art)} srcset={imageHints(editorialSrc(tile.art), lang)?.srcSet ?? editorialSrcset(tile.art)} sizes="(min-width: 64rem) 240px, 50vw" width="1440" height="810" alt="" decoding="async" />
                 <span class="shop-hero__name">{tile.name}</span>
                 <span class="shop-hero__count">{t.filter.shown(tile.total)}</span>
@@ -361,11 +361,11 @@ const jsonLd = asGraph([
         <section aria-labelledby="soon-onward">
           <h2 class="shop-section-title" id="soon-onward">{t.soon.onwardTitle}</h2>
           <div class="shop-soon__onward">
-            <a class="shop-soon__link" href={links.blog}>
+            <a class="shop-soon__link tds-hover-hold" href={links.blog}>
               <span class="shop-soon__name">{t.soon.journal.name}</span>
               <span class="shop-soon__text">{t.soon.journal.text}</span>
             </a>
-            <a class="shop-soon__link" href={links.tools}>
+            <a class="shop-soon__link tds-hover-hold" href={links.tools}>
               <span class="shop-soon__name">{t.soon.tools.name}</span>
               <span class="shop-soon__text">{t.soon.tools.text}</span>
             </a>
