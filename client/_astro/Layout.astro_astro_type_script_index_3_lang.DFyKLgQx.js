@@ -1,0 +1,1 @@
+import{n as e}from"./chunk-IVPOEH7P.u5Obdv8i.js";e();
