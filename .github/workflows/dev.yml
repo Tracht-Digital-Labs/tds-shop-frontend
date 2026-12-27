@@ -4,7 +4,7 @@ name: Dev build → dev branch
 #
 # Every push to `main` builds with `PUBLIC_DEMO_MODE=true` and force-publishes
 # the assembled `release/` tree to the orphan `dev` branch. **Not deployed** —
-# production goes out through release.yml, on the manual button.
+# production goes out through release.yml, on the same push.
 #
 # ── Why a demo build rather than a production one ───────────────────────────
 #

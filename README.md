@@ -101,7 +101,7 @@ Four workflows, the same shape the journal and the landing page use.
 |---|---|---|---|---|
 | `ci.yml` | pull request | production config | nothing | no |
 | `dev.yml` | push to `main` | `PUBLIC_DEMO_MODE=true` | orphan `dev` branch | **no** |
-| `release.yml` | manual button | production config | orphan `release` branch | yes, webhook |
+| `release.yml` | push to `main`, or by button | production config | orphan `release` branch | yes, webhook |
 
 The body is `_build.yml`; the three above only choose inputs.
 
