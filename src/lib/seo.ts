@@ -26,7 +26,8 @@ export const site = {
   url: "https://shop.tracht-digital.de",
   /** The canonical identity lives on the marketing site; we reference it by @id. */
   organizationId: "https://tracht-digital.de/#organization",
-  personId: "https://tracht-digital.de/#person",
+  /** The Person node the portfolio site declares; every property uses this id. */
+  personId: "https://freelance.tracht-digital.de/#julian",
   /**
    * The marketing origin, and the few values the front page needs in order to
    * describe the organisation rather than only point at it.

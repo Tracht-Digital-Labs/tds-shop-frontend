@@ -90,7 +90,7 @@ export default {
    */
   entityAnchors: [
     "https://tracht-digital.de/#organization",
-    "https://tracht-digital.de/#person",
+    "https://freelance.tracht-digital.de/#julian",
     "https://shop.tracht-digital.de/#website",
   ],
 

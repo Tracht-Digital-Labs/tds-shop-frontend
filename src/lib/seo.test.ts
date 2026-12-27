@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { asGraph, productSchema } from "./jsonld";
+import { asGraph, organizationSchema, productSchema } from "./jsonld";
 import { isExcludedPath, isIndexable } from "./indexing";
 import { clampToWord, describe as describeText, MAX_LENGTH, MIN_LENGTH } from "./metaDescription";
 import { pageTitle } from "./seo";
@@ -108,6 +108,10 @@ describe("the cache boundary", () => {
 });
 
 describe("structured data", () => {
+  it("names the founder by the id every property shares", () => {
+    expect(organizationSchema().founder).toEqual({ "@id": "https://freelance.tracht-digital.de/#julian" });
+  });
+
   it("emits no Offer for an affiliate product, however fresh the price", () => {
     // The decision this file exists to protect. A marked-up affiliate price
     // disagrees with the merchant's sooner or later — and the 24-hour licence
