@@ -1,12 +1,14 @@
 import type { APIRoute } from "astro";
 
-import { resolveOfferTarget } from "../../lib/content-api";
+import { resolveOfferTarget, resolveShortLink } from "../../lib/content-api";
 import { isLang } from "../../lib/i18n";
 
 export const prerender = false;
 
 /**
- * The affiliate click redirect.
+ * The affiliate click redirect: `/go/<offer id>` for a product's offer,
+ * `/go/<slug>` for a partner link without a product. A slug never consists of
+ * digits alone, so the two cannot meet.
  *
  * Every partner link on every surface — this site, the journal's embedded
  * product blocks, the customer portal's placement widget — points here rather
@@ -20,8 +22,8 @@ export const prerender = false;
  * 2. **The click is counted** — as a daily total, with no IP, no cookie and no
  *    user id (see `ClickRepository`). Nothing here needs consent because
  *    nothing here identifies anybody.
- * 3. **The target is validated.** `resolveOfferTarget` returns only absolute
- *    http(s) URLs, so a malformed row cannot turn this route into an open
+ * 3. **The target is validated.** Only absolute http(s) URLs come back from the
+ *    API client, so a malformed row cannot turn this route into an open
  *    redirect on our own domain.
  *
  * Never cached, never indexed: `middleware.ts` sets `no-store` for `/go/`,
@@ -29,20 +31,22 @@ export const prerender = false;
  * a redirect has no body to put a meta tag in.
  */
 export const GET: APIRoute = async ({ params, url }) => {
-  const id = Number(params.id);
+  const key = params.id ?? "";
   const notFound = new Response("Not found", {
     status: 404,
     headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" },
   });
 
-  if (!Number.isInteger(id) || id <= 0) return notFound;
+  if (!/^[a-z0-9-]{1,64}$/.test(key)) return notFound;
 
   const langParam = url.searchParams.get("lang");
-  const target = await resolveOfferTarget(id, {
-    source: url.searchParams.get("source") ?? "shop",
-    placement: url.searchParams.get("placement"),
-    lang: isLang(langParam) ? langParam : "de",
-  });
+  const target = /^\d+$/.test(key)
+    ? await resolveOfferTarget(Number(key), {
+        source: url.searchParams.get("source") ?? "shop",
+        placement: url.searchParams.get("placement"),
+        lang: isLang(langParam) ? langParam : "de",
+      })
+    : await resolveShortLink(key);
 
   if (!target) return notFound;
 

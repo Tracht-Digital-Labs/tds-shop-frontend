@@ -40,8 +40,9 @@ the render and refuses to store anything that grew it.
 - Reintroduce `@astrojs/sitemap`.
 - `set:html` a product body. It is panel-authored and untrusted; tds-shared's `renderMarkdown`
   escapes before transforming.
-- Link an affiliate URL directly. Everything goes through `/go/{id}`, so the partner tag lives in
-  one database row.
+- Link an affiliate URL directly. Everything goes through `/go/{id}` (a product's offer) or
+  `/go/<slug>` (a short link from the panel, `/shop/links`), so the partner tag lives in one
+  database row.
 - Add a path under `/kasse`, `/warenkorb`, `/bestellung` or `/konto` without checking all three cache
   mechanisms (`noCache.ts`, `middleware.ts`, `.htaccess`).
 - Add `public/llms.txt`; it would shadow the generated route (see [audits.md](audits.md)).
