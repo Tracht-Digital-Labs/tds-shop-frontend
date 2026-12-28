@@ -155,6 +155,11 @@ export async function categoryExists(category: string, lang: Lang): Promise<bool
   return body === null || body.categories.some((c) => c.category === category);
 }
 
+/** Resolve an affiliate short link (`/go/<slug>`), counting the click on the way. */
+export function resolveShortLink(slug: string): Promise<string | null> {
+  return resolveTarget(`${contentApiBase()}/shop/link/${encodeURIComponent(slug)}/target`);
+}
+
 /**
  * Resolve an offer's outbound target, counting the click on the way.
  *
@@ -163,19 +168,22 @@ export async function categoryExists(category: string, lang: Lang): Promise<bool
  * an affiliate redirect that goes to the wrong place is worse than one that
  * does not go at all.
  */
-export async function resolveOfferTarget(
+export function resolveOfferTarget(
   id: number,
   attribution: { source?: string; placement?: string | null; lang: Lang },
 ): Promise<string | null> {
-  // A demo build has no real offers, so every click redirect 404s rather than
-  // sending somebody to a partner under an id that means nothing here.
-  if (DEMO_MODE) return null;
-
   const params = new URLSearchParams({ lang: attribution.lang });
   if (attribution.source) params.set("source", attribution.source);
   if (attribution.placement) params.set("placement", attribution.placement);
 
-  const url = `${contentApiBase()}/shop/offer/${id}/target?${params}`;
+  return resolveTarget(`${contentApiBase()}/shop/offer/${id}/target?${params}`);
+}
+
+async function resolveTarget(url: string): Promise<string | null> {
+  // A demo build has no real offers, so every click redirect 404s rather than
+  // sending somebody to a partner under an id that means nothing here.
+  if (DEMO_MODE) return null;
+
   try {
     const res = await fetch(url, { headers: siteKeyHeaders() });
     assertKeyAccepted(res, url);
@@ -187,7 +195,7 @@ export async function resolveOfferTarget(
     return /^https?:\/\//i.test(target) ? target : null;
   } catch (err) {
     if (err instanceof Error && err.name === "SiteKeyRejectedError") throw err;
-    console.warn(`[tds-shop] offer ${id} unreachable:`, err);
+    console.warn(`[tds-shop] ${url} unreachable:`, err);
     return null;
   }
 }
